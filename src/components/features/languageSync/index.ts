@@ -1,1 +1,0 @@
-export { LanguageSync } from "./LanguageSync"
