@@ -33,7 +33,7 @@ function AppLayoutShell() {
             <PageShell
                 footer={
                     <div className="natiq-compact-nav">
-                        <AppNavigation />
+                        <AppNavigation itemLayout={widthClass === "medium" ? "horizontal" : "vertical"} />
                     </div>
                 }
             >

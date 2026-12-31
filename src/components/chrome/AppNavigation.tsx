@@ -14,9 +14,10 @@ import { useAppNavigation } from "@/hooks/useAppNavigation"
 
 type AppNavigationProps = {
     variant?: "bar" | "rail"
+    itemLayout?: "vertical" | "horizontal"
 }
 
-export function AppNavigation({ variant = "bar" }: AppNavigationProps) {
+export function AppNavigation({ variant = "bar", itemLayout = "vertical" }: AppNavigationProps) {
     const { t } = useTranslation()
     const { go, isActive, language } = useAppNavigation()
 
@@ -40,7 +41,7 @@ export function AppNavigation({ variant = "bar" }: AppNavigationProps) {
     }
 
     return (
-        <NavigationBar aria-label={t("appBar.title")}>
+        <NavigationBar aria-label={t("appBar.title")} itemLayout={itemLayout}>
             <NavigationBarList>{items}</NavigationBarList>
         </NavigationBar>
     )

@@ -33,6 +33,14 @@
     background: var(--md-sys-color-surface);
 }
 
+body:has(.natiq-compact-nav) {
+    --yakad-snackbar-bottom-offset: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+body:has(.natiq-search-player-dock) {
+    --yakad-snackbar-bottom-offset: calc(10.5rem + env(safe-area-inset-bottom));
+}
+
 .natiq-compact-nav + *,
 main {
     scroll-padding-bottom: 5.5rem;
