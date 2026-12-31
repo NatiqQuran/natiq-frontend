@@ -48,6 +48,14 @@ jobs:
           node-version: '20'
           cache: 'npm'
 
+      - name: Install AWS CLI v2
+        shell: bash
+        run: |
+          curl --fail --location --retry 3 --output /tmp/awscliv2.zip https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip
+          unzip -q -o /tmp/awscliv2.zip -d /tmp
+          sudo /tmp/aws/install --update
+          aws --version
+
       - name: Prepare .env file
         run: |
           if [ ! -f .env ]; then
@@ -67,7 +75,10 @@ jobs:
           AWS_S3_BUCKET: ${{ vars.AWS_S3_BUCKET_NAME }}
           AWS_S3_ENDPOINT_URL: ${{ vars.AWS_S3_ENDPOINT_URL }}
           AWS_DEFAULT_REGION: us-east-1
+          AWS_EC2_METADATA_DISABLED: true
         run: |
+          test -n "${AWS_S3_ENDPOINT_URL}" || { echo "::error::vars.AWS_S3_ENDPOINT_URL is not set."; exit 1; }
+          aws configure set s3.addressing_style path
           aws s3 sync dist/ "s3://${AWS_S3_BUCKET}" \
             --endpoint-url "${AWS_S3_ENDPOINT_URL}" \
             --delete \
