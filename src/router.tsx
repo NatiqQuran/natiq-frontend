@@ -11,6 +11,7 @@ import {
 import { Center } from "@yakad/ui"
 import { LoadingIndicator } from "@yakad/ui"
 
+import { EitaaMiniAppBridge } from "@/components/features/eitaa/EitaaMiniAppBridge"
 import { DEFAULT_INTRO_LANGUAGE } from "@/config/routing"
 import { useSettings } from "@/contexts/settings"
 import { resolveLanguage } from "@/core/i18n"
@@ -82,6 +83,7 @@ function LegacyRedirect({ segment }: { segment: string }) {
 export default function AppRouter() {
     return (
         <BrowserRouter>
+            <EitaaMiniAppBridge />
             <LanguageRouteSync />
             <Suspense fallback={<RouteFallback />}>
                 <Routes>

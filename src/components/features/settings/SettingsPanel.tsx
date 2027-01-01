@@ -22,8 +22,9 @@ import {
 } from "@yakad/ui/client"
 
 import { LanguagePicker } from "@/components/features/language/LanguagePicker"
-import { cycleThemeMode, themeModeIcon } from "@/components/features/theme/nextThemeMode"
-import { useSettings } from "@/contexts/settings"
+import { nextThemeMode, resolveIsDark } from "@/components/features/theme/nextThemeMode"
+import { useSettings } from "@/contexts/settingsContext"
+import { isEitaaMiniApp } from "@/core/eitaa/detect"
 import { isIOS, isPWA } from "@/core/pwa/display"
 import { resetApp } from "@/core/pwa/reset"
 import { useAppUpdate } from "@/hooks/useAppUpdate"
@@ -42,6 +43,9 @@ export function SettingsPanel() {
     const { needRefresh, update } = useAppUpdate()
     const { canInstall, canPrompt, triggerInstall } = useBeforeInstallPrompt()
     const [confirmReset, setConfirmReset] = useState(false)
+    const [systemDark, setSystemDark] = useState(() => resolveIsDark("system"))
+    const showInstall = !isPWA() && !isEitaaMiniApp()
+    const isDark = settings.themeMode === "system" ? systemDark : settings.themeMode === "dark"
     const [installGuideOpen, setInstallGuideOpen] = useState(false)
     const showInstall = !isPWA()
     const ios = isIOS()

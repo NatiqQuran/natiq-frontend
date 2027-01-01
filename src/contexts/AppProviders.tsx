@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next"
 
 import { YakadThemeHead } from "@yakad/ui"
 
+import { AuthProvider } from "@/contexts/authContext"
 import { HealthProvider } from "@/contexts/healthContext"
 import { usePlatform } from "@/contexts/platform"
 import { PlatformProvider } from "@/contexts/platformContext"
@@ -10,6 +11,8 @@ import { useSettings } from "@/contexts/settings"
 import { SettingsProvider } from "@/contexts/settingsContext"
 import { SnackbarProvider } from "@/contexts/snackbarContext"
 import { UpdateProvider } from "@/contexts/updateContext"
+import { getEitaaClient, isEitaaMiniApp } from "@/core/eitaa/detect"
+import { eitaaThemeMode } from "@/core/eitaa/chrome"
 import { applyDocumentLanguage, resolveLanguage } from "@/core/i18n"
 import { applyThemeColor } from "@/core/platform/launchSource"
 import { applyAppTheme } from "@/core/theme/applyTheme"
@@ -23,6 +26,15 @@ function ThemeSync() {
     const { color } = usePlatform()
 
     useEffect(() => {
+        if (settings.themeMode === "system" && isEitaaMiniApp()) {
+            const mode = eitaaThemeMode(getEitaaClient()?.colorScheme)
+            if (mode) {
+                setTheme(mode)
+                return
+            }
+        }
+        setTheme(settings.themeMode)
+    }, [setTheme, settings.themeMode])
         applyAppTheme(settings.themeMode, color)
         applyThemeColor(color)
 
@@ -75,7 +87,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
     return (
         <SettingsProvider>
             <PlatformProvider>
-                <ThemedApp>{children}</ThemedApp>
+                <AuthProvider>
+                    <ThemedApp>{children}</ThemedApp>
+                </AuthProvider>
             </PlatformProvider>
         </SettingsProvider>
     )

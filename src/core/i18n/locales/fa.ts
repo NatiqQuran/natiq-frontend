@@ -88,6 +88,18 @@ export default {
     },
     profile: {
         title: "نمایه",
+        signedInAs: "واردشده با نام {{name}}",
+        eitaaSigningIn: "در حال ورود با ایتا…",
+        eitaaSignedIn: "با حساب ایتا وارد شده‌اید.",
+        signOut: "خروج",
+    },
+    eitaa: {
+        errors: {
+            invalid: "ورود ایتا ناموفق بود. برنامک را ببندید و دوباره باز کنید.",
+            unknown_provider: "این روش ورود پیام‌رسان در دسترس نیست.",
+            unavailable: "ورود ایتا موقتاً در دسترس نیست.",
+            network: "برای تکمیل ورود ایتا به سرور دسترسی نبود.",
+        },
     },
     launch: {
         title: "در حال باز کردن ناطق",

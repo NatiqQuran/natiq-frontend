@@ -17,7 +17,7 @@ export function IntroFooter() {
             contentMaxWidth="76rem"
             wrap
             gap="large"
-            style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 12px)" }}
+            style={{ paddingBottom: "calc(var(--natiq-safe-area-bottom) + 12px)" }}
         >
             <Row align="center" justify="between" wrap gap="large">
                 <Button variant="text" onClick={() => openUrl(appConfig.urls.privacyPolicy)}>

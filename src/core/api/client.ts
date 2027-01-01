@@ -1,5 +1,6 @@
 import { getEnvUrlList } from "@/config/env"
 import { readCache, writeCache } from "@/core/api/cache"
+import { getAuthHeaders } from "@/core/auth/session"
 
 export type RequestOptions = {
     timeoutMs?: number
@@ -15,7 +16,7 @@ async function fetchWithTimeout(url: string, options: RequestOptions): Promise<R
     const timeoutMs = options.timeoutMs ?? 5000
     return fetch(url, {
         method: options.method ?? "GET",
-        headers: { Accept: "application/json" },
+        headers: { Accept: "application/json", ...getAuthHeaders() },
         signal: AbortSignal.timeout(timeoutMs),
     })
 }
