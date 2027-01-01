@@ -4,7 +4,7 @@ import { Typography } from "@yakad/ui"
 import { Button, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@yakad/ui/client"
 
 import { getEnvBoolean } from "@/config/env"
-import { useSettings } from "@/contexts/settingsContext"
+import { useSettings } from "@/contexts/settings"
 import { isIOS, isPWA, isSafari } from "@/core/pwa/display"
 
 export function IOSInstallGuide() {

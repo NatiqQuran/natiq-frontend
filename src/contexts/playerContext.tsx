@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState, type ReactNode } from "react"
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
 
 import {
@@ -7,16 +7,30 @@ import {
     PlayerContext,
     type ShuffleMode,
 } from "@/contexts/player"
+import { readPlayerPreferences, writePlayerPreferences } from "@/core/preferences/player"
 
 export function PlayerProvider({ children }: { children: ReactNode }) {
     const location = useLocation()
     const navigate = useNavigate()
     const expanded = isPlayerExpandedState(location.state)
+    const stored = readPlayerPreferences()
     const [open, setOpen] = useState(true)
     const [playing, setPlaying] = useState(false)
-    const [speed, setSpeed] = useState(1)
-    const [shuffleMode, setShuffleMode] = useState<ShuffleMode>("off")
+    const [speed, setSpeedState] = useState(stored.speed)
+    const [shuffleMode, setShuffleModeState] = useState<ShuffleMode>(stored.shuffleMode)
     const [readingMode, setReadingMode] = useState(false)
+
+    const setSpeed = useCallback((next: number) => {
+        setSpeedState(next)
+    }, [])
+
+    const setShuffleMode = useCallback((next: ShuffleMode) => {
+        setShuffleModeState(next)
+    }, [])
+
+    useEffect(() => {
+        writePlayerPreferences({ speed, shuffleMode })
+    }, [speed, shuffleMode])
 
     const setExpanded = useCallback(
         (next: boolean) => {
@@ -59,7 +73,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
             setShuffleMode,
             setReadingMode,
         }),
-        [open, expanded, playing, speed, shuffleMode, readingMode, setExpanded],
+        [open, expanded, playing, speed, shuffleMode, readingMode, setExpanded, setSpeed, setShuffleMode],
     )
 
     return <PlayerContext.Provider value={value}>{children}</PlayerContext.Provider>

@@ -7,7 +7,7 @@ import { IconButton } from "@yakad/ui/client"
 
 import { BASE_DOMAIN } from "@/config/app"
 import { DEFAULT_LAUNCH_SEGMENT, PWA_LAUNCH_SEGMENT } from "@/config/routing"
-import { useSettings } from "@/contexts/settingsContext"
+import { useSettings } from "@/contexts/settings"
 import { resolveLanguage } from "@/core/i18n"
 import { readLaunchSource } from "@/core/platform/launchSource"
 import { appPath } from "@/core/routing/paths"

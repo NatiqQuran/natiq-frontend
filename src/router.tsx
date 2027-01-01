@@ -12,13 +12,14 @@ import { Center } from "@yakad/ui"
 import { LoadingIndicator } from "@yakad/ui"
 
 import { DEFAULT_INTRO_LANGUAGE } from "@/config/routing"
-import { useSettings } from "@/contexts/settingsContext"
+import { useSettings } from "@/contexts/settings"
 import { resolveLanguage } from "@/core/i18n"
 import { appPath, isRouteLanguage } from "@/core/routing/paths"
 import AppLayout from "@/layouts/AppLayout"
 
 const AppsView = lazy(() => import("@/views/AppsView"))
 const BookmarksView = lazy(() => import("@/views/BookmarksView"))
+const CorrectionView = lazy(() => import("@/views/CorrectionView"))
 const HomeView = lazy(() => import("@/views/HomeView"))
 const IframeView = lazy(() => import("@/views/IframeView"))
 const IntroView = lazy(() => import("@/views/IntroView"))
@@ -86,6 +87,7 @@ export default function AppRouter() {
                 <Routes>
                     <Route path="/launch" element={<LaunchView />} />
                     <Route path="/iframe" element={<IframeView />} />
+                    <Route path="/correction" element={<CorrectionView />} />
                     <Route path="/" element={<IntroView language={DEFAULT_INTRO_LANGUAGE} />} />
                     <Route path="/:lang">
                         <Route index element={<IntroRoute />} />

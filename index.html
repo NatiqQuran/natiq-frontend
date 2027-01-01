@@ -11,8 +11,36 @@
         <meta name="theme-color" content="#0E6B5C" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <link rel="apple-touch-icon" href="/logo192.png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="icon" href="/logo192.png" type="image/png" sizes="192x192" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
+        <script>
+            (function () {
+                try {
+                    var match = document.cookie
+                        .split(";")
+                        .map(function (part) {
+                            return part.trim()
+                        })
+                        .find(function (part) {
+                            return part.indexOf("natiq.theme=") === 0
+                        })
+                    var theme = match ? decodeURIComponent(match.slice("natiq.theme=".length)) : "system"
+                    if (theme !== "light" && theme !== "dark" && theme !== "system") theme = "system"
+                    var resolved =
+                        theme === "system"
+                            ? window.matchMedia("(prefers-color-scheme: dark)").matches
+                                ? "dark"
+                                : "light"
+                            : theme
+                    var root = document.documentElement
+                    root.setAttribute("data-yakad-theme", resolved)
+                    root.classList.toggle("dark", resolved === "dark")
+                    root.style.colorScheme = resolved
+                    localStorage.removeItem("yakad-theme")
+                } catch (error) {}
+            })()
+        </script>
     </head>
     <body>
         <div id="root"></div>

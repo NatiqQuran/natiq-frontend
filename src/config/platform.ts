@@ -5,9 +5,9 @@ export type LaunchSource = (typeof LAUNCH_SOURCES)[number]
 /** Central platform colors. Add a source here when a new entry platform is supported. */
 export const colorMap: Record<LaunchSource, string> = {
     web: "#0E6B5C",
+    pwa: "#1B4D8C",
     telegram: "#229ED9",
     eitaa: "#EE7B1A",
-    pwa: "#1B4D8C",
 }
 
 export const LAUNCH_SOURCE_STORAGE_KEY = "natiq-launch-source"

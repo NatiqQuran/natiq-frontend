@@ -43,7 +43,11 @@ export default {
         subtitle: "A living Quran experience, shared across a family of focused applications.",
         openQuran: "Open Quran",
         exploreApps: "Explore apps",
+        correction: "Correction",
         verseFallback: "وَقُل رَّبِّ زِدْنِي عِلْمًا",
+    },
+    correction: {
+        title: "Correction",
     },
     intro: {
         lead: "A calm place to begin. Open the Quran app and continue reading or listening.",
@@ -159,6 +163,10 @@ export default {
         iosTitle: "Install on iPhone or iPad",
         iosDescription: "In Safari, tap Share and choose Add to Home Screen.",
         iosHint: "Share → Add to Home Screen",
+        desktopDescription: "Install Natiq from your browser to open it like an app.",
+        desktopHint: "Use the install icon in the address bar, or open the browser menu and choose Install.",
+        androidDescription: "Chrome can install Natiq on this device. Use the install banner, or open the browser menu and choose Install app.",
+        androidHint: "Look for Chrome's install banner, or open the browser menu and choose Install app.",
     },
     update: {
         available: "A new version is ready.",

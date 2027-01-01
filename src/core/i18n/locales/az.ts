@@ -43,7 +43,11 @@ export default {
         subtitle: "Fokuslanmış tətbiqlər ailəsində canlı Quran təcrübəsi.",
         openQuran: "Quranı aç",
         exploreApps: "Tətbiqlərə bax",
+        correction: "Düzəliş",
         verseFallback: "وَقُل رَّبِّ زِدْنِي عِلْمًا",
+    },
+    correction: {
+        title: "Düzəliş",
     },
     intro: {
         lead: "Başlamaq üçün sakit bir yer. Quran tətbiqini açın və oxumağa və ya dinləməyə davam edin.",
@@ -159,6 +163,10 @@ export default {
         iosTitle: "iPhone və ya iPad-ə quraşdırın",
         iosDescription: "Safari-də Paylaş düyməsinə toxunun və Əsas ekrana əlavə et seçin.",
         iosHint: "Paylaş → Əsas ekrana əlavə et",
+        desktopDescription: "Natiqi brauzerdən quraşdırın ki, tətbiq kimi açılsın.",
+        desktopHint: "Ünvan sətrindəki quraşdırma ikonundan istifadə edin və ya brauzer menyusunu açıb Quraşdır seçin.",
+        androidDescription: "Chrome Natiqi bu cihazda quraşdıra bilər. Quraşdırma bannerindən istifadə edin və ya brauzer menyusunu açıb Tətbiqi quraşdır seçin.",
+        androidHint: "Chrome-un quraşdırma bannerinə baxın və ya brauzer menyusunu açıb Tətbiqi quraşdır seçin.",
     },
     update: {
         available: "Yeni versiya hazırdır.",
