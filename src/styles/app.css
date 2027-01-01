@@ -40,6 +40,16 @@ html.natiq-eitaa body {
 html.natiq-eitaa .natiq-compact-nav,
 html.natiq-eitaa .natiq-home-dock {
     padding-bottom: 0;
+.natiq-snackbar-viewport {
+    position: fixed;
+    z-index: 1200;
+    inset-inline: 1rem;
+    inset-block-end: max(1rem, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    pointer-events: none;
 }
 
 .natiq-hero {
@@ -214,9 +224,34 @@ body:has(.natiq-search-player-dock) main {
     min-block-size: 2.5rem;
 }
 
+.natiq-settings-language {
+    padding: 0;
+}
+
+.natiq-settings-select-card {
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 3.5rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    padding-inline: 1rem;
+}
+
+.natiq-settings-select-value {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-inline-size: 0;
+}
+
 .natiq-settings-group [data-slot="list-item"],
 .natiq-settings-group li {
     background: transparent;
+}
+
+[data-slot="select-content"] {
+    z-index: 1300;
 }
 
 .natiq-app-home {
@@ -300,15 +335,58 @@ body:has(.natiq-full-player-dialog[data-state="open"]) [data-slot="menu-content"
     z-index: 1200;
 }
 
-body:has(.natiq-full-player-sheet[data-state="open"]) .natiq-compact-nav {
+body:has(.natiq-full-player-sheet[data-state="open"]) .natiq-compact-nav,
+body:has(.natiq-full-player-dialog[data-state="open"]) .natiq-app-desktop,
+body:has(.natiq-full-player-dialog[data-state="open"]) .natiq-search-player-dock {
     visibility: hidden;
     pointer-events: none;
 }
 
-.natiq-full-player-dialog {
-    inline-size: min(44rem, calc(100vw - 4rem));
-    block-size: min(52rem, calc(100dvh - 4rem));
-    max-block-size: calc(100dvh - 4rem);
+.natiq-full-player-dialog.natiq-full-player-dialog {
+    inset: 0;
+    inset-block-start: 0;
+    left: 0;
+    inline-size: 100vw;
+    block-size: 100dvh;
+    max-inline-size: none;
+    max-block-size: 100dvh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+    z-index: 1100;
+}
+
+.natiq-full-player-dialog.natiq-full-player-dialog[data-state="open"] {
+    animation: natiq-full-player-dialog-in var(--md-sys-motion-duration-medium3, 350ms)
+        var(--md-sys-motion-easing-emphasized-decelerate, cubic-bezier(0.05, 0.7, 0.1, 1)) both;
+}
+
+.natiq-full-player-dialog.natiq-full-player-dialog[data-state="closed"] {
+    animation: natiq-full-player-dialog-out var(--md-sys-motion-duration-short3, 150ms)
+        var(--md-sys-motion-easing-emphasized-accelerate, cubic-bezier(0.3, 0, 0.8, 0.15)) both;
+}
+
+@keyframes natiq-full-player-dialog-in {
+    from {
+        opacity: 0;
+        transform: none;
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes natiq-full-player-dialog-out {
+    from {
+        opacity: 1;
+        transform: none;
+    }
+    to {
+        opacity: 0;
+        transform: none;
+    }
 }
 
 .natiq-full-player {
@@ -397,6 +475,10 @@ body:has(.natiq-full-player-sheet[data-state="open"]) .natiq-compact-nav {
 
 .natiq-full-player-dialog .natiq-full-player-text {
     padding-inline: 2rem;
+}
+
+.natiq-correction-header {
+    min-block-size: 3.5rem;
 }
 
 .natiq-boot-error {

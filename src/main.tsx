@@ -6,8 +6,17 @@ import "@yakad/ui/styles.css"
 import App from "@/App"
 import { ErrorBoundary } from "@/components/chrome/ErrorFallback"
 import { validateRequiredEnv } from "@/config/env"
+import { colorForSource } from "@/config/platform"
+import { readLaunchSource } from "@/core/platform/launchSource"
+import { hydrateSettings } from "@/core/preferences/settings"
+import { applyAppTheme } from "@/core/theme/applyTheme"
+import { startInstallPromptListener } from "@/core/pwa/installPrompt"
 import "@/core/i18n"
 import "@/styles/app.css"
+
+const bootSettings = hydrateSettings()
+applyAppTheme(bootSettings.themeMode, colorForSource(readLaunchSource()))
+startInstallPromptListener()
 
 document.addEventListener(
     "wheel",

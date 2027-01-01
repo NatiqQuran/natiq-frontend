@@ -10,18 +10,16 @@ import {
     Popover,
     PopoverContent,
     PopoverTrigger,
-    useTheme,
 } from "@yakad/ui/client"
 
 import { AppsMenu } from "@/components/chrome/AppsMenu"
 import { LanguagePicker } from "@/components/features/language/LanguagePicker"
 import { nextThemeMode, resolveIsDark } from "@/components/features/theme/nextThemeMode"
-import { useSettings } from "@/contexts/settingsContext"
+import { useSettings } from "@/contexts/settings"
 import { resetApp } from "@/core/pwa/reset"
 
 export function IntroHeader() {
     const { t } = useTranslation()
-    const { setTheme } = useTheme()
     const [settings, setSettings] = useSettings()
     const [appsOpen, setAppsOpen] = useState(false)
     const [settingsOpen, setSettingsOpen] = useState(false)
@@ -40,7 +38,6 @@ export function IntroHeader() {
     const toggleTheme = () => {
         const themeMode = nextThemeMode(settings)
         setSettings({ ...settings, themeMode })
-        setTheme(themeMode)
     }
 
     return (

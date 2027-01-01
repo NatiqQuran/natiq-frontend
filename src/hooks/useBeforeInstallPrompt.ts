@@ -1,33 +1,25 @@
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useSyncExternalStore } from "react"
 
-type BeforeInstallPromptEvent = Event & {
-    prompt: () => Promise<void>
-    userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>
-}
+import {
+    getInstallPromptSnapshot,
+    promptInstall,
+    subscribeInstallPrompt,
+} from "@/core/pwa/installPrompt"
+
+const EMPTY_INSTALL_PROMPT = { canInstall: false, canPrompt: false }
 
 export function useBeforeInstallPrompt() {
-    const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null)
-    const [canInstall, setCanInstall] = useState(false)
+    const snapshot = useSyncExternalStore(
+        subscribeInstallPrompt,
+        getInstallPromptSnapshot,
+        () => EMPTY_INSTALL_PROMPT,
+    )
 
-    useEffect(() => {
-        const onBeforeInstall = (event: Event) => {
-            event.preventDefault()
-            setDeferredPrompt(event as BeforeInstallPromptEvent)
-            setCanInstall(true)
-        }
+    const triggerInstall = useCallback(() => promptInstall(), [])
 
-        window.addEventListener("beforeinstallprompt", onBeforeInstall)
-        return () => window.removeEventListener("beforeinstallprompt", onBeforeInstall)
-    }, [])
-
-    const triggerInstall = useCallback(async () => {
-        if (!deferredPrompt) return { started: false as const }
-        await deferredPrompt.prompt()
-        const choice = await deferredPrompt.userChoice
-        setDeferredPrompt(null)
-        setCanInstall(false)
-        return { started: true as const, outcome: choice.outcome }
-    }, [deferredPrompt])
-
-    return { canInstall, triggerInstall }
+    return {
+        canInstall: snapshot.canInstall,
+        canPrompt: snapshot.canPrompt,
+        triggerInstall,
+    }
 }

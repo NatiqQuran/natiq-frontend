@@ -1,8 +1,7 @@
 import { useEffect } from "react"
 import { useTranslation } from "react-i18next"
 
-import { useSnackbar } from "@yakad/ui/client"
-
+import { useSnackbar } from "@/contexts/snackbar"
 import { useAppUpdate } from "@/hooks/useAppUpdate"
 
 export function UpdateBanner() {

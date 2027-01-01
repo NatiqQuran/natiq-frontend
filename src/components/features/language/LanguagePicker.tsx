@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { useLocation, useNavigate } from "react-router-dom"
 
@@ -18,12 +19,12 @@ import {
     SelectValue,
 } from "@yakad/ui/client"
 
-import { useSettings } from "@/contexts/settingsContext"
+import { useSettings } from "@/contexts/settings"
 import { resolveLanguage, SUPPORTED_LANGS, type AppLanguage } from "@/core/i18n"
 import { replaceLanguageInPath } from "@/core/routing/paths"
 
 type LanguagePickerProps = {
-    variant?: "list" | "menu" | "select"
+    variant?: "list" | "menu" | "select" | "card"
 }
 
 const LANGUAGE_OPTIONS: { code: AppLanguage; labelKey?: string; label?: string }[] = [
@@ -36,6 +37,23 @@ export function LanguagePicker({ variant = "list" }: LanguagePickerProps) {
     const [settings, setSettings] = useSettings()
     const navigate = useNavigate()
     const location = useLocation()
+    const [selectOpen, setSelectOpen] = useState(false)
+    const selectTriggerRef = useRef<HTMLButtonElement>(null)
+
+    useEffect(() => {
+        if (!selectOpen) return
+
+        const onPointerDown = (event: PointerEvent) => {
+            const target = event.target
+            if (!(target instanceof Node)) return
+            if (selectTriggerRef.current?.contains(target)) return
+            if (target instanceof Element && target.closest('[data-slot="select-content"]')) return
+            setSelectOpen(false)
+        }
+
+        document.addEventListener("pointerdown", onPointerDown, true)
+        return () => document.removeEventListener("pointerdown", onPointerDown, true)
+    }, [selectOpen])
 
     const setLanguage = (language: AppLanguage) => {
         setSettings({ ...settings, language })
@@ -51,11 +69,27 @@ export function LanguagePicker({ variant = "list" }: LanguagePickerProps) {
             ? t("common.systemLanguage")
             : SUPPORTED_LANGS.find((language) => language.code === settings.language)?.label ?? settings.language
 
-    if (variant === "select") {
+    if (variant === "select" || variant === "card") {
         return (
-            <Select value={settings.language} onValueChange={(value) => setLanguage(value as AppLanguage)}>
-                <SelectTrigger aria-label={t("settings.language")} className="natiq-settings-select">
-                    <SelectValue placeholder={currentLabel} />
+            <Select
+                value={settings.language}
+                open={selectOpen}
+                onOpenChange={setSelectOpen}
+                onValueChange={(value) => setLanguage(value as AppLanguage)}
+            >
+                <SelectTrigger
+                    ref={selectTriggerRef}
+                    aria-label={t("settings.language")}
+                    className={variant === "card" ? "natiq-settings-select-card" : "natiq-settings-select"}
+                >
+                    {variant === "card" ? (
+                        <span className="natiq-settings-select-value">
+                            <Material icon="language" />
+                            <SelectValue placeholder={currentLabel} />
+                        </span>
+                    ) : (
+                        <SelectValue placeholder={currentLabel} />
+                    )}
                 </SelectTrigger>
                 <SelectContent>
                     {LANGUAGE_OPTIONS.map((option) => (

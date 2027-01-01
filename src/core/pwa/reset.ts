@@ -1,8 +1,14 @@
 import { clearCache } from "@/core/api/cache"
+import { clearPlayerPreferences } from "@/core/preferences/player"
+import { clearPreferenceStorage } from "@/core/preferences/settings"
+import { clearYakadThemeStorage } from "@/core/preferences/theme"
 import { clearAppStorage } from "@/core/storage/local"
 
 export async function resetApp(): Promise<void> {
     clearCache()
+    clearPreferenceStorage()
+    clearPlayerPreferences()
+    clearYakadThemeStorage()
     clearAppStorage()
 
     if ("caches" in window) {

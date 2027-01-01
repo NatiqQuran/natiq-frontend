@@ -1,4 +1,4 @@
-import type { Settings, ThemeMode } from "@/contexts/settingsContext"
+import type { Settings, ThemeMode } from "@/contexts/settings"
 
 export function nextThemeMode(settings: Settings): ThemeMode {
     if (settings.themeMode === "system") {
@@ -7,6 +7,18 @@ export function nextThemeMode(settings: Settings): ThemeMode {
     }
 
     return settings.themeMode === "dark" ? "light" : "dark"
+}
+
+export function cycleThemeMode(themeMode: ThemeMode): ThemeMode {
+    if (themeMode === "system") return "light"
+    if (themeMode === "light") return "dark"
+    return "system"
+}
+
+export function themeModeIcon(themeMode: ThemeMode): "brightness_auto" | "light_mode" | "dark_mode" {
+    if (themeMode === "light") return "light_mode"
+    if (themeMode === "dark") return "dark_mode"
+    return "brightness_auto"
 }
 
 export function resolveIsDark(themeMode: ThemeMode): boolean {

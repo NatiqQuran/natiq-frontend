@@ -10,7 +10,7 @@ import { resolveLaunchSource } from "@/config/platform"
 import { rememberLaunchSource } from "@/core/platform/launchSource"
 import { appPath } from "@/core/routing/paths"
 import { resolveLanguage } from "@/core/i18n"
-import { useSettings } from "@/contexts/settingsContext"
+import { useSettings } from "@/contexts/settings"
 import { usePlatform } from "@/contexts/platform"
 
 export default function LaunchView() {

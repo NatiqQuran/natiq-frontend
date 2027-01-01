@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next"
 
 import { Button, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@yakad/ui/client"
 
-import { useSettings } from "@/contexts/settingsContext"
+import { useSettings } from "@/contexts/settings"
 import { getEnvBoolean } from "@/config/env"
 import { isEitaaMiniApp } from "@/core/eitaa/detect"
 import { isAndroid, isIOS, isPWA } from "@/core/pwa/display"
@@ -10,7 +10,7 @@ import { useBeforeInstallPrompt } from "@/hooks/useBeforeInstallPrompt"
 
 export function InstallPrompt() {
     const { t } = useTranslation()
-    const { canInstall, triggerInstall } = useBeforeInstallPrompt()
+    const { canInstall, canPrompt, triggerInstall } = useBeforeInstallPrompt()
     const [settings, setSettings] = useSettings()
     const seen = settings.pwaInstallPopup.seen
 
@@ -31,8 +31,12 @@ export function InstallPrompt() {
     }
 
     const onInstall = async () => {
-        const result = await triggerInstall()
-        if (result.started) dismiss()
+        if (canPrompt) {
+            const result = await triggerInstall()
+            if (result.started) dismiss()
+            return
+        }
+        dismiss()
     }
 
     return (
@@ -45,13 +49,17 @@ export function InstallPrompt() {
             <DialogContent>
                 <DialogHeader>
                     <DialogTitle>{t("install.title")}</DialogTitle>
-                    <DialogDescription>{t("install.description")}</DialogDescription>
+                    <DialogDescription>
+                        {canPrompt ? t("install.description") : t("install.androidDescription")}
+                    </DialogDescription>
                 </DialogHeader>
                 <DialogFooter>
                     <Button variant="text" onClick={dismiss}>
                         {t("common.later")}
                     </Button>
-                    <Button onClick={() => void onInstall()}>{t("common.install")}</Button>
+                    <Button onClick={() => void onInstall()}>
+                        {canPrompt ? t("common.install") : t("common.gotIt")}
+                    </Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>

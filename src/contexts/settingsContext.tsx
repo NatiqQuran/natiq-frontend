@@ -1,30 +1,24 @@
-import { createCookiesContext } from "@yakad/lib"
+import { useCallback, useMemo, useSyncExternalStore, type Dispatch, type ReactNode, type SetStateAction } from "react"
 
-import { BASE_DOMAIN } from "@/config/app"
-import { resolveCookieDomain } from "@/core/cookies/domain"
-import type { AppLanguage } from "@/core/i18n"
-
-export type ThemeMode = "system" | "dark" | "light"
-
-export interface Settings {
-    themeMode: ThemeMode
-    language: AppLanguage
-    pwaInstallPopup: {
-        seen: boolean
-    }
-}
-
-const defaultSettings: Settings = {
-    themeMode: "system",
-    language: "system",
-    pwaInstallPopup: {
-        seen: false,
-    },
-}
-
-export const [SettingsProvider, useSettings] = createCookiesContext<Settings>(
-    "settings",
+import { SettingsContext, type SettingsContextValue } from "@/contexts/settings"
+import {
     defaultSettings,
-    "/",
-    resolveCookieDomain(BASE_DOMAIN),
-)
+    getSettingsSnapshot,
+    subscribeSettings,
+    writeSettings,
+    type Settings,
+} from "@/core/preferences/settings"
+
+export function SettingsProvider({ children }: { children: ReactNode }) {
+    const settings = useSyncExternalStore(subscribeSettings, getSettingsSnapshot, () => defaultSettings)
+
+    const setSettings = useCallback<Dispatch<SetStateAction<Settings>>>((action) => {
+        const current = getSettingsSnapshot()
+        const next = typeof action === "function" ? action(current) : action
+        writeSettings(next)
+    }, [])
+
+    const value = useMemo<SettingsContextValue>(() => [settings, setSettings], [settings, setSettings])
+
+    return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>
+}

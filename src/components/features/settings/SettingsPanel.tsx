@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { useTranslation } from "react-i18next"
 
 import { Material } from "@yakad/symbols"
@@ -13,8 +13,12 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
     Button,
-    IconButton,
-    useTheme,
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
 } from "@yakad/ui/client"
 
 import { LanguagePicker } from "@/components/features/language/LanguagePicker"
@@ -25,29 +29,44 @@ import { isIOS, isPWA } from "@/core/pwa/display"
 import { resetApp } from "@/core/pwa/reset"
 import { useAppUpdate } from "@/hooks/useAppUpdate"
 import { useBeforeInstallPrompt } from "@/hooks/useBeforeInstallPrompt"
+import type { ThemeMode } from "@/contexts/settings"
+
+function themeModeLabel(themeMode: ThemeMode, t: (key: string) => string) {
+    if (themeMode === "light") return t("common.lightMode")
+    if (themeMode === "dark") return t("common.darkMode")
+    return t("common.systemTheme")
+}
 
 export function SettingsPanel() {
     const { t } = useTranslation()
-    const { setTheme } = useTheme()
     const [settings, setSettings] = useSettings()
     const { needRefresh, update } = useAppUpdate()
-    const { canInstall, triggerInstall } = useBeforeInstallPrompt()
+    const { canInstall, canPrompt, triggerInstall } = useBeforeInstallPrompt()
     const [confirmReset, setConfirmReset] = useState(false)
     const [systemDark, setSystemDark] = useState(() => resolveIsDark("system"))
     const showInstall = !isPWA() && !isEitaaMiniApp()
     const isDark = settings.themeMode === "system" ? systemDark : settings.themeMode === "dark"
+    const [installGuideOpen, setInstallGuideOpen] = useState(false)
+    const showInstall = !isPWA()
+    const ios = isIOS()
 
-    useEffect(() => {
-        const media = window.matchMedia("(prefers-color-scheme: dark)")
-        const onChange = () => setSystemDark(media.matches)
-        media.addEventListener("change", onChange)
-        return () => media.removeEventListener("change", onChange)
-    }, [])
-
-    const toggleTheme = () => {
-        const themeMode = nextThemeMode(settings)
+    const cycleTheme = () => {
+        const themeMode = cycleThemeMode(settings.themeMode)
         setSettings({ ...settings, themeMode })
-        setTheme(themeMode)
+    }
+
+    const installTitle = ios ? t("install.iosTitle") : t("install.title")
+    const installDescription = ios
+        ? t("install.iosDescription")
+        : canPrompt
+            ? t("install.description")
+            : canInstall
+                ? t("install.androidDescription")
+                : t("install.desktopDescription")
+
+    const onInstall = async () => {
+        const result = await triggerInstall()
+        if (result.started) setInstallGuideOpen(false)
     }
 
     return (
@@ -60,16 +79,11 @@ export function SettingsPanel() {
                     <List>
                         <ListItem
                             headline={t("settings.theme")}
+                            supporting={themeModeLabel(settings.themeMode, t)}
                             leading={<Material icon="contrast" />}
-                            trailing={
-                                <IconButton
-                                    aria-label={isDark ? t("common.lightMode") : t("common.darkMode")}
-                                    variant="text"
-                                    onClick={toggleTheme}
-                                >
-                                    <Material icon={isDark ? "dark_mode" : "light_mode"} />
-                                </IconButton>
-                            }
+                            trailing={<Material icon={themeModeIcon(settings.themeMode)} />}
+                            interactive
+                            onClick={cycleTheme}
                         />
                     </List>
                 </div>
@@ -79,14 +93,8 @@ export function SettingsPanel() {
                 <Typography variant="title-small" color="secondary" className="natiq-settings-heading">
                     {t("settings.language")}
                 </Typography>
-                <div className="natiq-settings-group">
-                    <List>
-                        <ListItem
-                            headline={t("settings.language")}
-                            leading={<Material icon="language" />}
-                            trailing={<LanguagePicker variant="select" />}
-                        />
-                    </List>
+                <div className="natiq-settings-group natiq-settings-language">
+                    <LanguagePicker variant="card" />
                 </div>
             </Column>
 
@@ -114,25 +122,11 @@ export function SettingsPanel() {
                         {showInstall ? (
                             <ListItem
                                 headline={t("settings.install")}
-                                supporting={isIOS() ? t("install.iosDescription") : undefined}
+                                supporting={t("settings.installHint")}
                                 leading={<Material icon="download" />}
-                                trailing={
-                                    canInstall ? (
-                                        <Button
-                                            variant="text"
-                                            onClick={(event) => {
-                                                event.stopPropagation()
-                                                void triggerInstall()
-                                            }}
-                                        >
-                                            {t("common.install")}
-                                        </Button>
-                                    ) : (
-                                        <Material icon="chevron_right" />
-                                    )
-                                }
-                                interactive={canInstall}
-                                onClick={canInstall ? () => void triggerInstall() : undefined}
+                                trailing={<Material icon="chevron_right" />}
+                                interactive
+                                onClick={() => setInstallGuideOpen(true)}
                             />
                         ) : null}
                         <ListItem
@@ -145,6 +139,30 @@ export function SettingsPanel() {
                     </List>
                 </div>
             </Column>
+
+            <Dialog open={installGuideOpen} onOpenChange={setInstallGuideOpen}>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>{installTitle}</DialogTitle>
+                        <DialogDescription>{installDescription}</DialogDescription>
+                    </DialogHeader>
+                    {ios ? <Typography variant="body-large">{t("install.iosHint")}</Typography> : null}
+                    {!ios && canInstall && !canPrompt ? (
+                        <Typography variant="body-large">{t("install.androidHint")}</Typography>
+                    ) : null}
+                    {!ios && !canInstall ? (
+                        <Typography variant="body-large">{t("install.desktopHint")}</Typography>
+                    ) : null}
+                    <DialogFooter>
+                        <Button variant="text" onClick={() => setInstallGuideOpen(false)}>
+                            {canPrompt && !ios ? t("common.later") : t("common.gotIt")}
+                        </Button>
+                        {canPrompt && !ios ? (
+                            <Button onClick={() => void onInstall()}>{t("common.install")}</Button>
+                        ) : null}
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
 
             <AlertDialog open={confirmReset} onOpenChange={setConfirmReset}>
                 <AlertDialogContent>
