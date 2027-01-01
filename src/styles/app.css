@@ -1,3 +1,47 @@
+:root {
+    --natiq-safe-area-top: env(safe-area-inset-top, 0px);
+    --natiq-safe-area-bottom: env(safe-area-inset-bottom, 0px);
+    --natiq-safe-area-left: env(safe-area-inset-left, 0px);
+    --natiq-safe-area-right: env(safe-area-inset-right, 0px);
+}
+
+html.natiq-eitaa {
+    --natiq-safe-area-top: max(
+        env(safe-area-inset-top, 0px),
+        var(--tg-safe-area-inset-top, 0px),
+        var(--tg-content-safe-area-inset-top, 0px)
+    );
+    --natiq-safe-area-bottom: max(
+        env(safe-area-inset-bottom, 0px),
+        var(--tg-safe-area-inset-bottom, 0px),
+        var(--tg-content-safe-area-inset-bottom, 0px)
+    );
+    --natiq-safe-area-left: max(
+        env(safe-area-inset-left, 0px),
+        var(--tg-safe-area-inset-left, 0px),
+        var(--tg-content-safe-area-inset-left, 0px)
+    );
+    --natiq-safe-area-right: max(
+        env(safe-area-inset-right, 0px),
+        var(--tg-safe-area-inset-right, 0px),
+        var(--tg-content-safe-area-inset-right, 0px)
+    );
+}
+
+html.natiq-eitaa body {
+    padding-top: var(--natiq-safe-area-top);
+    padding-right: var(--natiq-safe-area-right);
+    padding-bottom: var(--natiq-safe-area-bottom);
+    padding-left: var(--natiq-safe-area-left);
+    background: var(--natiq-eitaa-bg, var(--md-sys-color-surface));
+    color: var(--natiq-eitaa-text, var(--md-sys-color-on-surface));
+}
+
+html.natiq-eitaa .natiq-compact-nav,
+html.natiq-eitaa .natiq-home-dock {
+    padding-bottom: 0;
+}
+
 .natiq-hero {
     overflow: hidden;
     background:
@@ -29,16 +73,16 @@
     inset-inline: 0;
     bottom: 0;
     z-index: 3;
-    padding-bottom: env(safe-area-inset-bottom);
+    padding-bottom: var(--natiq-safe-area-bottom);
     background: var(--md-sys-color-surface);
 }
 
 body:has(.natiq-compact-nav) {
-    --yakad-snackbar-bottom-offset: calc(5.5rem + env(safe-area-inset-bottom));
+    --yakad-snackbar-bottom-offset: calc(5.5rem + var(--natiq-safe-area-bottom));
 }
 
 body:has(.natiq-search-player-dock) {
-    --yakad-snackbar-bottom-offset: calc(10.5rem + env(safe-area-inset-bottom));
+    --yakad-snackbar-bottom-offset: calc(10.5rem + var(--natiq-safe-area-bottom));
 }
 
 .natiq-compact-nav + *,
@@ -58,7 +102,7 @@ body:has(.natiq-compact-nav) main {
 
 .natiq-embed-back {
     position: absolute;
-    inset-block-start: calc(0.75rem + env(safe-area-inset-top));
+    inset-block-start: calc(0.75rem + var(--natiq-safe-area-top));
     inset-inline-start: 0.75rem;
     z-index: 2;
     border-radius: 999px;
@@ -94,7 +138,7 @@ body:has(.natiq-compact-nav) main {
     position: fixed;
     z-index: 2;
     inset-inline: 0;
-    bottom: calc(5.75rem + env(safe-area-inset-bottom));
+    bottom: calc(5.75rem + var(--natiq-safe-area-bottom));
     display: flex;
     justify-content: center;
     padding-inline: 1rem;
@@ -201,7 +245,7 @@ body:has(.natiq-search-player-dock) main {
 }
 
 .natiq-home-dock {
-    padding-bottom: env(safe-area-inset-bottom);
+    padding-bottom: var(--natiq-safe-area-bottom);
 }
 
 .natiq-home-desktop {
@@ -283,7 +327,7 @@ body:has(.natiq-full-player-sheet[data-state="open"]) .natiq-compact-nav {
 }
 
 .natiq-full-player-header {
-    padding-block-start: calc(0.75rem + env(safe-area-inset-top));
+    padding-block-start: calc(0.75rem + var(--natiq-safe-area-top));
 }
 
 .natiq-full-player-title {
@@ -292,7 +336,7 @@ body:has(.natiq-full-player-sheet[data-state="open"]) .natiq-compact-nav {
 }
 
 .natiq-full-player-controls {
-    padding-block-end: calc(0.75rem + env(safe-area-inset-bottom));
+    padding-block-end: calc(0.75rem + var(--natiq-safe-area-bottom));
 }
 
 .natiq-full-player-speed {
@@ -342,13 +386,13 @@ body:has(.natiq-full-player-sheet[data-state="open"]) .natiq-compact-nav {
 }
 
 .natiq-full-player-reading .natiq-full-player-text {
-    padding-block: calc(1.5rem + env(safe-area-inset-top)) 5rem;
+    padding-block: calc(1.5rem + var(--natiq-safe-area-top)) 5rem;
 }
 
 .natiq-full-player-reading-exit {
     position: absolute;
     inset-inline-end: 1rem;
-    inset-block-end: calc(1rem + env(safe-area-inset-bottom));
+    inset-block-end: calc(1rem + var(--natiq-safe-area-bottom));
 }
 
 .natiq-full-player-dialog .natiq-full-player-text {

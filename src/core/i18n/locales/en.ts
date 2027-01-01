@@ -84,6 +84,18 @@ export default {
     },
     profile: {
         title: "Profile",
+        signedInAs: "Signed in as {{name}}",
+        eitaaSigningIn: "Signing in with Eitaa…",
+        eitaaSignedIn: "You are signed in with your Eitaa account.",
+        signOut: "Sign out",
+    },
+    eitaa: {
+        errors: {
+            invalid: "Eitaa login failed. Close the mini app and open it again.",
+            unknown_provider: "This messenger login method is not available.",
+            unavailable: "Eitaa login is temporarily unavailable.",
+            network: "Could not reach the server to finish Eitaa login.",
+        },
     },
     launch: {
         title: "Opening Natiq",

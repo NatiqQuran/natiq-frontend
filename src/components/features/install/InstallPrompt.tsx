@@ -4,6 +4,7 @@ import { Button, Dialog, DialogContent, DialogDescription, DialogFooter, DialogH
 
 import { useSettings } from "@/contexts/settingsContext"
 import { getEnvBoolean } from "@/config/env"
+import { isEitaaMiniApp } from "@/core/eitaa/detect"
 import { isAndroid, isIOS, isPWA } from "@/core/pwa/display"
 import { useBeforeInstallPrompt } from "@/hooks/useBeforeInstallPrompt"
 
@@ -19,7 +20,8 @@ export function InstallPrompt() {
         canInstall &&
         isAndroid() &&
         !isPWA() &&
-        !isIOS()
+        !isIOS() &&
+        !isEitaaMiniApp()
 
     const dismiss = () => {
         setSettings({

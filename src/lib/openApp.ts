@@ -1,6 +1,7 @@
 import type { NavigateFunction } from "react-router-dom"
 
 import { appConfig, type AppUrlKey } from "@/config/app"
+import { openPaymentOrDonationLink } from "@/core/eitaa/links"
 import { opensInAppShell } from "@/core/pwa/display"
 
 export function embedAppPath(url: string): string {
@@ -9,6 +10,8 @@ export function embedAppPath(url: string): string {
 
 export function openAppUrl(url: string, navigate: NavigateFunction): void {
     if (!url) return
+
+    if (openPaymentOrDonationLink(url)) return
 
     if (opensInAppShell()) {
         navigate(embedAppPath(url))
