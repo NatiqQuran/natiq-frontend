@@ -1,8 +1,7 @@
 import { useEffect, useRef } from "react"
 import { useTranslation } from "react-i18next"
 
-import { useSnackbar } from "@yakad/ui/client"
-
+import { useSnackbar } from "@/contexts/snackbar"
 import { useHealth } from "@/hooks/useHealth"
 
 export function ConnectionStatus() {

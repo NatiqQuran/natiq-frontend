@@ -211,7 +211,7 @@ function PlayerSurface() {
                     </Menu>
                     <IconButton
                         aria-label={playing ? t("intro.pause") : t("intro.play")}
-                        variant="text"
+                        variant="filled"
                         onClick={() => setPlaying(!playing)}
                     >
                         <Material icon={playing ? "pause" : "play_arrow"} size={32} />

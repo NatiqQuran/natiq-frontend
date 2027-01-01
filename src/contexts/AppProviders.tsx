@@ -1,16 +1,18 @@
 import { useEffect, type ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 
-import { SnackbarProvider, ThemeProvider, useTheme } from "@yakad/ui/client"
 import { YakadThemeHead } from "@yakad/ui"
 
 import { HealthProvider } from "@/contexts/healthContext"
 import { usePlatform } from "@/contexts/platform"
 import { PlatformProvider } from "@/contexts/platformContext"
-import { SettingsProvider, useSettings } from "@/contexts/settingsContext"
+import { useSettings } from "@/contexts/settings"
+import { SettingsProvider } from "@/contexts/settingsContext"
+import { SnackbarProvider } from "@/contexts/snackbarContext"
 import { UpdateProvider } from "@/contexts/updateContext"
 import { applyDocumentLanguage, resolveLanguage } from "@/core/i18n"
 import { applyThemeColor } from "@/core/platform/launchSource"
+import { applyAppTheme } from "@/core/theme/applyTheme"
 import { InstallPrompt } from "@/components/features/install/InstallPrompt"
 import { IOSInstallGuide } from "@/components/features/install/IOSInstallGuide"
 import { UpdateBanner } from "@/components/features/update/UpdateBanner"
@@ -18,11 +20,19 @@ import { ConnectionStatus } from "@/components/chrome/ConnectionStatus"
 
 function ThemeSync() {
     const [settings] = useSettings()
-    const { setTheme } = useTheme()
+    const { color } = usePlatform()
 
     useEffect(() => {
-        setTheme(settings.themeMode)
-    }, [setTheme, settings.themeMode])
+        applyAppTheme(settings.themeMode, color)
+        applyThemeColor(color)
+
+        if (settings.themeMode !== "system") return
+
+        const media = window.matchMedia("(prefers-color-scheme: dark)")
+        const onChange = () => applyAppTheme("system", color)
+        media.addEventListener("change", onChange)
+        return () => media.removeEventListener("change", onChange)
+    }, [color, settings.themeMode])
 
     return null
 }
@@ -41,30 +51,22 @@ function LanguageSync() {
 }
 
 function ThemedApp({ children }: { children: ReactNode }) {
-    const { color } = usePlatform()
-
-    useEffect(() => {
-        applyThemeColor(color)
-    }, [color])
-
     return (
         <>
-            <YakadThemeHead colorScheme="expressive" defaultTheme="system" seedColor={color} />
-            <ThemeProvider defaultTheme="system" colorScheme="expressive" seedColor={color}>
-                <SnackbarProvider>
-                    <UpdateProvider>
-                        <HealthProvider>
-                            <ThemeSync />
-                            <LanguageSync />
-                            <ConnectionStatus />
-                            {children}
-                            <IOSInstallGuide />
-                            <InstallPrompt />
-                            <UpdateBanner />
-                        </HealthProvider>
-                    </UpdateProvider>
-                </SnackbarProvider>
-            </ThemeProvider>
+            <YakadThemeHead themeScript={false} />
+            <SnackbarProvider>
+                <UpdateProvider>
+                    <HealthProvider>
+                        <ThemeSync />
+                        <LanguageSync />
+                        <ConnectionStatus />
+                        {children}
+                        <IOSInstallGuide />
+                        <InstallPrompt />
+                        <UpdateBanner />
+                    </HealthProvider>
+                </UpdateProvider>
+            </SnackbarProvider>
         </>
     )
 }
