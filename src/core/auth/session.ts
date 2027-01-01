@@ -87,8 +87,3 @@ export function getAuthHeaders(): Record<string, string> {
     const token = getAuthToken()
     return token ? { Authorization: `Token ${token}` } : {}
 }
-
-export function resetAuthSessionCacheForTests(): void {
-    cachedRaw = undefined
-    cachedSession = null
-}

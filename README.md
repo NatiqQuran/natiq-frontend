@@ -67,7 +67,7 @@ The SDK only becomes a real client inside Eitaa. A normal browser still loads th
 4. Point `@myminiapp_app` at that HTTPS URL and open it from Eitaa.
 5. Debug with the official WebView tools: Android `chrome://inspect`, desktop Eitaa “Enable webview inspecting”. See [Eitaa debugging](https://developer.eitaa.com/docs/TestAndDebug).
 
-The official SDK exposes `platform` and `initData` as getters, so a console assignment does not stick. Unit tests mock `window.Eitaa.WebApp` directly. A live mock needs a replacement object with a non-`unknown` `platform` and a raw `initData` string.
+The official SDK exposes `platform` and `initData` as getters, so a console assignment does not stick. A live mock needs a replacement object with a non-`unknown` `platform` and a raw `initData` string.
 
 ## Yakad
 

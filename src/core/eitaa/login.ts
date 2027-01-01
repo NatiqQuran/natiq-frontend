@@ -32,7 +32,3 @@ export async function loginInsideEitaa(): Promise<EitaaLoginResult> {
 
     return inFlight
 }
-
-export function resetEitaaLoginForTests(): void {
-    inFlight = null
-}
