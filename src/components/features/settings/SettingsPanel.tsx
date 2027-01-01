@@ -20,6 +20,7 @@ import {
 import { LanguagePicker } from "@/components/features/language/LanguagePicker"
 import { nextThemeMode, resolveIsDark } from "@/components/features/theme/nextThemeMode"
 import { useSettings } from "@/contexts/settingsContext"
+import { isEitaaMiniApp } from "@/core/eitaa/detect"
 import { isIOS, isPWA } from "@/core/pwa/display"
 import { resetApp } from "@/core/pwa/reset"
 import { useAppUpdate } from "@/hooks/useAppUpdate"
@@ -33,7 +34,7 @@ export function SettingsPanel() {
     const { canInstall, triggerInstall } = useBeforeInstallPrompt()
     const [confirmReset, setConfirmReset] = useState(false)
     const [systemDark, setSystemDark] = useState(() => resolveIsDark("system"))
-    const showInstall = !isPWA()
+    const showInstall = !isPWA() && !isEitaaMiniApp()
     const isDark = settings.themeMode === "system" ? systemDark : settings.themeMode === "dark"
 
     useEffect(() => {

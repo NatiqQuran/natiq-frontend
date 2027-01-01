@@ -5,6 +5,7 @@ import { Button, Dialog, DialogContent, DialogDescription, DialogFooter, DialogH
 
 import { getEnvBoolean } from "@/config/env"
 import { useSettings } from "@/contexts/settingsContext"
+import { isEitaaMiniApp } from "@/core/eitaa/detect"
 import { isIOS, isPWA, isSafari } from "@/core/pwa/display"
 
 export function IOSInstallGuide() {
@@ -17,7 +18,8 @@ export function IOSInstallGuide() {
         !seen &&
         isIOS() &&
         isSafari() &&
-        !isPWA()
+        !isPWA() &&
+        !isEitaaMiniApp()
 
     const dismiss = () => {
         setSettings((prev) => ({

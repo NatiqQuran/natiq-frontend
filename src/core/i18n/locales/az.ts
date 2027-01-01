@@ -84,6 +84,18 @@ export default {
     },
     profile: {
         title: "Profil",
+        signedInAs: "{{name}} olaraq daxil olmusunuz",
+        eitaaSigningIn: "Eitaa ilə daxil olunur…",
+        eitaaSignedIn: "Eitaa hesabınızla daxil olmusunuz.",
+        signOut: "Çıxış",
+    },
+    eitaa: {
+        errors: {
+            invalid: "Eitaa girişi alınmadı. Mini tətbiqi bağlayıb yenidən açın.",
+            unknown_provider: "Bu messencer giriş üsulu əlçatan deyil.",
+            unavailable: "Eitaa girişi müvəqqəti olaraq əlçatan deyil.",
+            network: "Eitaa girişini tamamlamaq üçün serverə çatmaq mümkün olmadı.",
+        },
     },
     launch: {
         title: "Natiq açılır",
